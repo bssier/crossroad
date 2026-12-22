@@ -30,7 +30,7 @@
             std::cout << '\n';
         }
 
-        std::cout << "\n\nĞĞ°Ğ¶Ğ¼Ğ¸Ñ‚Ğµ ĞŸÑ€Ğ¾Ğ±ĞµĞ» (Space), Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ½Ğ°Ñ‡Ğ°Ñ‚ÑŒ Ğ¸Ğ³Ñ€Ñƒ...." << std::flush;
+        std::cout << "\n\nÍàæìèòå Ïğîáåë (Space), ÷òîáû íà÷àòü èãğó...." << std::flush;
 
         while (rlutil::getkey() != rlutil::KEY_SPACE) {
         }
@@ -138,12 +138,17 @@
         rlutil::locate(player_x, player_y);
         std::cout << '@' << std::flush;
 
+        int score = 0;
+
         while (game_is_running) {
+            rlutil::locate(1, ROWS + 2);         
+            std::cout << "Ñ÷¸ò: " << score << "   " << std::flush;
             if (kbhit()) {
                 int key = rlutil::getkey();
 
                 if (key == rlutil::KEY_SPACE) {
                     int old_y = player_y;
+                    score++;
 
                     if (player_y > 1) {
                         player_y--;
@@ -164,6 +169,8 @@
 
             rlutil::msleep(16);
         }
+
+
 
         return 0;
     }
