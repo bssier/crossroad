@@ -2,6 +2,7 @@
 #include <string>
 #include "../lib/rlutil.h"
 #include "./constants/letters.h"
+#include <fstream>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -12,6 +13,8 @@ int main() {
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
 #endif
+
+to_main_menu:
 
     for (int i = 0; i < 5; i++) {
         std::string line = console_letters::LETTER_C[i] + "  " +
@@ -119,6 +122,8 @@ int main() {
         },
     };
 
+restart_game:
+
     for (int i = 0; i < ROWS; i++) {
         for (int j = 0; j < COLS; j++) {
             std::cout << road[i][j];
@@ -134,6 +139,16 @@ int main() {
     int player_x = 30;
     int player_y = START_Y;
     int score = 0;
+    int load_score = 0;
+
+    {
+        std::ifstream in("score.txt");
+        if (in.is_open()) {
+            in >> load_score;
+        }
+    }
+
+
 
     std::string car = "[===]";
     const int CARS = 8;
@@ -147,7 +162,7 @@ int main() {
 
     while (game_is_running) {
         rlutil::locate(1, ROWS + 2);
-        std::cout << "Результат: " << score << "   " << std::flush;
+        std::cout << "Результат: " << score << "   " << "Лучший результат: " << load_score << std::flush;
 
         if (kbhit()) {
             int key = rlutil::getkey();
@@ -176,7 +191,7 @@ int main() {
             if (car_timer[c] >= car_delay[c]) {
                 car_timer[c] = 0;
 
-                for (int i = 0; i < (int)car.size(); i++) {
+                for (int i = 0; i < (int) car.size(); i++) {
                     int gx = car_x[c] + i;
                     if (gx >= 1 && gx <= COLS) {
                         rlutil::locate(gx, car_y[c]);
@@ -186,11 +201,11 @@ int main() {
 
                 car_x[c]++;
                 if (car_x[c] > COLS) {
-                    car_x[c] = 1 - (int)car.size();
+                    car_x[c] = 1 - (int) car.size();
                 }
 
                 rlutil::setColor(rlutil::LIGHTGREEN);
-                for (int i = 0; i < (int)car.size(); i++) {
+                for (int i = 0; i < (int) car.size(); i++) {
                     int gx = car_x[c] + i;
                     if (gx >= 1 && gx <= COLS) {
                         rlutil::locate(gx, car_y[c]);
@@ -202,8 +217,9 @@ int main() {
         }
         std::cout << std::flush;
 
+
         for (int c = 0; c < CARS; c++) {
-            if (player_y == car_y[c] && player_x >= car_x[c] && player_x < car_x[c] + (int)car.size()) {
+            if (player_y == car_y[c] && player_x >= car_x[c] && player_x < car_x[c] + (int) car.size()) {
                 game_is_running = false;
                 rlutil::setColor(rlutil::RED);
                 rlutil::locate(player_x, player_y);
@@ -211,6 +227,34 @@ int main() {
                 rlutil::resetColor();
                 rlutil::locate(1, START_Y + 3);
                 std::cout << "Вы проиграли!" << '\n';
+                std::cout << "Нажмите 1 если хотите продолжить игру" << '\n';
+                std::cout << "Нажмите 2 если хотите вернуться в главное меню" << std::flush;
+                if (score > load_score) {
+                    {
+                        load_score = score;
+                        std::ofstream out("score.txt");
+                        if (out.is_open()) {
+                            out << score;
+                        }
+                    }
+                }
+
+                while (true) {
+                    if (kbhit()) {
+                        char key = getch();
+
+                        if (key == '1') {
+                            rlutil::cls();
+                            goto restart_game;
+                        }
+
+                        if (key == '2') {
+                            rlutil::cls();
+                            goto to_main_menu;
+                        }
+                    }
+                }
+
                 std::cout.flush();
                 break;
             }
