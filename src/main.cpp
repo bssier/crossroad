@@ -30,7 +30,7 @@ int main() {
         std::cout << '\n';
     }
 
-    std::cout << "\n\nНажмите Пробел (Space), чтобы начать игру...." << std::flush;
+    std::cout << "\n\nÐÐ°Ð¶Ð¼Ð¸ÑÐµ ÐÑÐ¾Ð±ÐµÐ» (Space), ÑÑÐ¾Ð±Ñ Ð½Ð°ÑÐ°ÑÑ Ð¸Ð³ÑÑ...." << std::flush;
 
     while (rlutil::getkey() != rlutil::KEY_SPACE) {
     }
@@ -147,6 +147,17 @@ int main() {
     while (game_is_running) {
         int old_y = player_y;
         int old_x = player_x;
+        int score = 0;
+
+        while (game_is_running) {
+            rlutil::locate(1, ROWS + 2);         
+            std::cout << "Ñ÷¸ò: " << score << "   " << std::flush;
+            if (kbhit()) {
+                int key = rlutil::getkey();
+
+                if (key == rlutil::KEY_SPACE) {
+                    int old_y = player_y;
+                    score++;
 
         if (kbhit()) {
             int key = rlutil::getkey();
@@ -206,12 +217,15 @@ int main() {
                 std::cout << "X";
                 rlutil::resetColor();
                 rlutil::locate(1,  START_Y + 3);
-                std::cout << "Игра окончена!" << '\n';
-                std::cout << "Baш резуальтат: ";
+                std::cout << "ÐÐ³ÑÐ° Ð¾ÐºÐ¾Ð½ÑÐµÐ½Ð°!" << '\n';
+                std::cout << "BaÑ ÑÐµÐ·ÑÐ°Ð»ÑÑÐ°Ñ: ";
             }
         }
 
         rlutil::msleep(16);
+
+
+        return 0;
     }
 
     return 0;
