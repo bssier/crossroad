@@ -744,5 +744,6 @@ struct CursorHider {
 	~CursorHider() { showcursor(); }
 };
 
+bool kbhit();
 } // namespace rlutil
 #endif
