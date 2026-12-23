@@ -1,12 +1,12 @@
+#include <fstream>
 #include <iostream>
 #include <string>
-#include "../lib/rlutil.h"
 #include "./constants/letters.h"
-#include <fstream>
+#include "../lib/rlutil.h"
 
-    #ifdef _WIN32
-    #include <windows.h>
-    #endif
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int main() {
 #ifdef _WIN32
@@ -15,7 +15,6 @@ int main() {
 #endif
 
 to_main_menu:
-
     for (int i = 0; i < 5; i++) {
         std::string line = console_letters::LETTER_C[i] + "  " +
                            console_letters::LETTER_R[i] + "  " +
@@ -27,13 +26,13 @@ to_main_menu:
                            console_letters::LETTER_A[i] + "  " +
                            console_letters::LETTER_D[i];
 
-            for (int j = 0; j < line.length(); j++) {
-                std::cout << line[j];
-            }
-            std::cout << '\n';
+        for (size_t j = 0; j < line.length(); j++) {
+            std::cout << line[j];
         }
+        std::cout << '\n';
+    }
 
-    std::cout << "\n\nÍàæìèòå Ïðîáåë (Space), ÷òîáû íà÷àòü èãðó...." << std::flush;
+    std::cout << "\n\nÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ ÐŸÑ€Ð¾Ð±ÐµÐ» (Space), Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð½Ð°Ñ‡Ð°Ñ‚ÑŒ Ð¸Ð³Ñ€Ñƒ...." << std::flush;
 
     while (rlutil::getkey() != rlutil::KEY_SPACE) {
     }
@@ -41,8 +40,8 @@ to_main_menu:
     rlutil::cls();
     std::cout << "\033[H" << std::flush;
 
-        const int COLS = 60;
-        const int ROWS = 15;
+    const int COLS = 60;
+    const int ROWS = 15;
 
     std::string road[ROWS][COLS] = {
         {
@@ -123,7 +122,6 @@ to_main_menu:
     };
 
 restart_game:
-
     for (int i = 0; i < ROWS; i++) {
         for (int j = 0; j < COLS; j++) {
             std::cout << road[i][j];
@@ -148,8 +146,6 @@ restart_game:
         }
     }
 
-
-
     std::string car = "[===]";
     const int CARS = 8;
     int car_x[CARS] = {1, 25, 10, 40, 5, 30, 15, 45};
@@ -162,7 +158,7 @@ restart_game:
 
     while (game_is_running) {
         rlutil::locate(1, ROWS + 2);
-        std::cout << "Ðåçóëüòàò: " << score << "   " << "Ëó÷øèé ðåçóëüòàò: " << load_score << std::flush;
+        std::cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: " << score << "   " << "Ð›ÑƒÑ‡ÑˆÐ¸Ð¹ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: " << load_score << std::flush;
 
         if (kbhit()) {
             int key = rlutil::getkey();
@@ -191,7 +187,7 @@ restart_game:
             if (car_timer[c] >= car_delay[c]) {
                 car_timer[c] = 0;
 
-                for (int i = 0; i < (int) car.size(); i++) {
+                for (int i = 0; i < static_cast<int>(car.size()); i++) {
                     int gx = car_x[c] + i;
                     if (gx >= 1 && gx <= COLS) {
                         rlutil::locate(gx, car_y[c]);
@@ -201,11 +197,11 @@ restart_game:
 
                 car_x[c]++;
                 if (car_x[c] > COLS) {
-                    car_x[c] = 1 - (int) car.size();
+                    car_x[c] = 1 - static_cast<int>(car.size());
                 }
 
                 rlutil::setColor(rlutil::LIGHTGREEN);
-                for (int i = 0; i < (int) car.size(); i++) {
+                for (int i = 0; i < static_cast<int>(car.size()); i++) {
                     int gx = car_x[c] + i;
                     if (gx >= 1 && gx <= COLS) {
                         rlutil::locate(gx, car_y[c]);
@@ -217,25 +213,24 @@ restart_game:
         }
         std::cout << std::flush;
 
-
         for (int c = 0; c < CARS; c++) {
-            if (player_y == car_y[c] && player_x >= car_x[c] && player_x < car_x[c] + (int) car.size()) {
+            if (player_y == car_y[c] && player_x >= car_x[c] && player_x < car_x[c] + static_cast<int>(car.size())) {
                 game_is_running = false;
                 rlutil::setColor(rlutil::RED);
                 rlutil::locate(player_x, player_y);
                 std::cout << "X";
                 rlutil::resetColor();
+
                 rlutil::locate(1, START_Y + 3);
-                std::cout << "Âû ïðîèãðàëè!" << '\n';
-                std::cout << "Íàæìèòå 1 åñëè õîòèòå ïðîäîëæèòü èãðó" << '\n';
-                std::cout << "Íàæìèòå 2 åñëè õîòèòå âåðíóòüñÿ â ãëàâíîå ìåíþ" << std::flush;
+                std::cout << "Ð’Ñ‹ Ð¿Ñ€Ð¾Ð¸Ð³Ñ€Ð°Ð»Ð¸!" << '\n';
+                std::cout << "ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ 1 ÐµÑÐ»Ð¸ Ñ…Ð¾Ñ‚Ð¸Ñ‚Ðµ Ð¿Ñ€Ð¾Ð´Ð¾Ð»Ð¶Ð¸Ñ‚ÑŒ Ð¸Ð³Ñ€Ñƒ" << '\n';
+                std::cout << "ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ 2 ÐµÑÐ»Ð¸ Ñ…Ð¾Ñ‚Ð¸Ñ‚Ðµ Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒÑÑ Ð² Ð³Ð»Ð°Ð²Ð½Ð¾Ðµ Ð¼ÐµÐ½ÑŽ" << std::flush;
+
                 if (score > load_score) {
-                    {
-                        load_score = score;
-                        std::ofstream out("score.txt");
-                        if (out.is_open()) {
-                            out << score;
-                        }
+                    load_score = score;
+                    std::ofstream out("score.txt");
+                    if (out.is_open()) {
+                        out << score;
                     }
                 }
 
@@ -254,9 +249,6 @@ restart_game:
                         }
                     }
                 }
-
-                std::cout.flush();
-                break;
             }
         }
 
